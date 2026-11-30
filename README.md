@@ -54,13 +54,13 @@ hole: null
 
 | 필드 | 허용값 | 기본값 | 설명 |
 |---|---|---|---|
-| `weather` | `sunny` `cloudy` `overcast` `rainy` `foggy` `snowy` | 없음 | 촬영 당시 날씨 |
+| `weather` | `sunny` `clear` `cloudy` `overcast` `rainy` `foggy` `snowy` | 없음 | 촬영 당시 날씨. `sunny` 는 맑은 낮(햇빛 있음), `clear` 는 맑은 밤(햇빛 없음) |
 | `time_of_day` | `am` `pm` | 없음 | 오전/오후. 같은 날 세션을 나눌 때만 의미가 있음 |
 | `light_condition` | 아래 표 참고, **리스트** | 없음 | 조명 조건. 여러 개 가능 (`[direct, shadow]`) |
 | `purpose` | `training_pool` `golden_set` `excluded` | `training_pool` | 학습용 / 평가 전용 / 사용 안 함 (제외 사유는 `notes` 에) |
 | `notes` | 자유 문자열 | 없음 | 특이사항 메모 |
 | `hole` | 문자열 (숫자로 써도 됨) | 없음 | 홀 번호. 일반 학습용이면 `null` |
-| `captured_at` | `'HH:MM'` 또는 `'HH:MM:SS'` | 없음 | 촬영 시각(KST). 파일명으로 알 수 없을 때만. **따옴표 필수** |
+| `captured_at` | `'HH:MM'` 또는 `'HH:MM:SS'` | 없음 | 촬영 시각. 파일명에 시각이 없을 때만 (아래 참고). **따옴표 필수** |
 | `camera_settings` | 블록 (아래) | 없음 | 카메라 노출/게인. 모르면 블록 전체를 생략 |
 | `frame_extraction` | 블록 (아래) | 없음 | video → frame 추출 정보. 보통 쓰지 않음 |
 
@@ -72,6 +72,23 @@ hole: null
 | `direct` / `shadow` | 맑은 날 직사광 / 그림자 영역 (관찰) |
 | `headlight` / `course_lighting` | 야간 로봇 헤드라이트 / 골프장 조명 |
 | `backlit_target` / `shadow_target` / `direct_target` | 그 조건을 **노리고** 촬영 (의도) |
+
+#### `captured_at` (촬영 시각)
+
+**파일명에 시각이 있으면 쓰지 않습니다.** `camera_front_20261112_030934.mkv` 처럼 파일명에 날짜·시각이 들어 있으면
+모든 파일 시각의 중간값을 한국 시간으로 바꿔 자동으로 넣습니다. `captured_at` 을 쓰면 자동 계산보다 **우선**하므로,
+잘못 쓰면 틀린 시각이 기록됩니다.
+
+직접 쓰는 경우 (파일명에 시각이 없을 때, 예: `IMG_0001.jpg`):
+
+```yaml
+captured_at: '14:30'        # 따옴표 필수
+```
+
+- **한국 시간**, **24시간제** (`'2:30'` ❌ → `'14:30'` ✅, 시·분은 두 자리)
+- 촬영이 13:50~15:10 이었다면 **중간 시각** `'14:30'` (자동 계산과 같은 기준)
+- 초는 생략 가능 (`'14:30'` → `14:30:00` 으로 저장)
+- 카메라 시계가 틀려 파일명 시각을 믿을 수 없을 때도 직접 쓰고, 이유를 `notes` 에 남깁니다
 
 #### `camera_settings` 블록
 
