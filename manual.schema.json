@@ -119,24 +119,6 @@
       "title": "Weather",
       "markdownDescription": "**자료형**: sunny | clear | cloudy | overcast | rainy | foggy | snowy 중 하나, 생략 가능\n\n촬영 당시 날씨. sunny: 맑은 낮(햇빛 있음) / clear: 맑은 밤(햇빛 없음)"
     },
-    "time_of_day": {
-      "anyOf": [
-        {
-          "enum": [
-            "am",
-            "pm"
-          ],
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "description": "[am | pm 중 하나, 생략 가능] 오전/오후. 세션을 나눌 필요가 있을 때만 의미가 있음",
-      "title": "Time Of Day",
-      "markdownDescription": "**자료형**: am | pm 중 하나, 생략 가능\n\n오전/오후. 세션을 나눌 필요가 있을 때만 의미가 있음"
-    },
     "light_condition": {
       "anyOf": [
         {
@@ -214,9 +196,9 @@
         }
       ],
       "default": null,
-      "description": "[문자열, 생략 가능] 촬영 시각 (한국 시간, 24시간제). 파일명에 시각이 있으면 쓰지 마세요 (자동 계산, manual 값이 우선함)\n직접 쓸 때: 촬영 시간대의 중간 시각, 따옴표 필수 — '14:30' 또는 '14:30:00'",
+      "description": "[문자열, 생략 가능] 촬영 시각 (한국 시간, 24시간제). 시각을 알면 입력하세요 — 따옴표 필수: '14:30' 또는 '14:30:00'\n비우면 파일명 시각으로 자동 계산합니다 (입력한 값이 자동 계산보다 우선)",
       "title": "Captured At",
-      "markdownDescription": "**자료형**: 문자열, 생략 가능\n\n촬영 시각 (한국 시간, 24시간제). 파일명에 시각이 있으면 쓰지 마세요 (자동 계산, manual 값이 우선함)\n직접 쓸 때: 촬영 시간대의 중간 시각, 따옴표 필수 — '14:30' 또는 '14:30:00'"
+      "markdownDescription": "**자료형**: 문자열, 생략 가능\n\n촬영 시각 (한국 시간, 24시간제). 시각을 알면 입력하세요 — 따옴표 필수: '14:30' 또는 '14:30:00'\n비우면 파일명 시각으로 자동 계산합니다 (입력한 값이 자동 계산보다 우선)"
     },
     "camera_settings": {
       "anyOf": [
