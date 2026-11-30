@@ -186,6 +186,34 @@
       "type": "string",
       "markdownDescription": "**자료형**: training_pool | golden_set | excluded 중 하나, 생략 가능\n\ntraining_pool | golden_set | excluded (제외 사유는 notes에)"
     },
+    "robot": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "[문자열, 생략 가능] 촬영한 로봇 이름 (예: 채움 003). 로봇으로 찍지 않았거나 모르면 생략",
+      "title": "Robot",
+      "markdownDescription": "**자료형**: 문자열, 생략 가능\n\n촬영한 로봇 이름 (예: 채움 003). 로봇으로 찍지 않았거나 모르면 생략"
+    },
+    "light_power": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "[문자열, 생략 가능] 로봇 조명 출력 (예: 50W). 야간 촬영 등 조명을 켰을 때만",
+      "title": "Light Power",
+      "markdownDescription": "**자료형**: 문자열, 생략 가능\n\n로봇 조명 출력 (예: 50W). 야간 촬영 등 조명을 켰을 때만"
+    },
     "captured_at": {
       "anyOf": [
         {

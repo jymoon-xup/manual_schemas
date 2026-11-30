@@ -57,6 +57,8 @@ hole: null
 | `weather` | `sunny` `clear` `cloudy` `overcast` `rainy` `foggy` `snowy` | 없음 | 촬영 당시 날씨. `sunny` 는 맑은 낮(햇빛 있음), `clear` 는 맑은 밤(햇빛 없음) |
 | `light_condition` | 아래 표 참고, **리스트** | 없음 | 조명 조건. 여러 개 가능 (`[direct, shadow]`) |
 | `purpose` | `training_pool` `golden_set` `excluded` | `training_pool` | 학습용 / 평가 전용 / 사용 안 함 (제외 사유는 `notes` 에) |
+| `robot` | 자유 문자열 | 없음 | 촬영한 로봇 이름 (예: `채움 003`). 로봇으로 찍지 않았거나 모르면 생략 |
+| `light_power` | 자유 문자열 | 없음 | 로봇 조명 출력 (예: `50W`). 조명을 켰을 때만 |
 | `notes` | 자유 문자열 | 없음 | 특이사항 메모 |
 | `hole` | 문자열 (숫자로 써도 됨) | 없음 | 홀 번호. 일반 학습용이면 `null` |
 | `captured_at` | `'HH:MM'` 또는 `'HH:MM:SS'` | 파일명 시각 | 촬영 시각 (한국 시간, 24시간제). 알면 입력 (아래 참고). **따옴표 필수** |
