@@ -44,7 +44,7 @@ PC마다 한 번만 하면 됩니다.
 
 weather: sunny
 time_of_day: pm
-light_condition: [sunny, shadow]
+light_condition: [direct, shadow]
 purpose: training_pool
 notes: "오후 4시 이후 그림자가 길어짐"
 hole: null
@@ -56,7 +56,7 @@ hole: null
 |---|---|---|---|
 | `weather` | `sunny` `cloudy` `overcast` `rainy` `foggy` `snowy` | 없음 | 촬영 당시 날씨 |
 | `time_of_day` | `am` `pm` | 없음 | 오전/오후. 같은 날 세션을 나눌 때만 의미가 있음 |
-| `light_condition` | 아래 표 참고, **리스트** | 없음 | 조명 조건. 여러 개 가능 (`[sunny, shadow]`) |
+| `light_condition` | 아래 표 참고, **리스트** | 없음 | 조명 조건. 여러 개 가능 (`[direct, shadow]`) |
 | `purpose` | `training_pool` `golden_set` `excluded` | `training_pool` | 학습용 / 평가 전용 / 사용 안 함 (제외 사유는 `notes` 에) |
 | `notes` | 자유 문자열 | 없음 | 특이사항 메모 |
 | `hole` | 문자열 (숫자로 써도 됨) | 없음 | 홀 번호. 일반 학습용이면 `null` |
@@ -69,7 +69,7 @@ hole: null
 | 값 | 뜻 |
 |---|---|
 | `normal` | 특별한 조건 없음 |
-| `sunny` / `shadow` | 맑은 날 직사광 / 그림자 영역 (관찰) |
+| `direct` / `shadow` | 맑은 날 직사광 / 그림자 영역 (관찰) |
 | `headlight` / `course_lighting` | 야간 로봇 헤드라이트 / 골프장 조명 |
 | `backlit_target` / `shadow_target` / `direct_target` | 그 조건을 **노리고** 촬영 (의도) |
 
@@ -95,7 +95,7 @@ frame_extraction:
 |---|---|---|
 | `captured_at: 17:22` | `captured_at: '17:22'` | 따옴표가 없으면 YAML 이 `17:22` 를 숫자 1042 로 읽음 |
 | `weather: Sunny` | `weather: sunny` | 허용값은 모두 소문자 |
-| `light_condition: sunny, shadow` | `light_condition: [sunny, shadow]` | 여러 개는 리스트로 (`[ ]`) |
+| `light_condition: direct, shadow` | `light_condition: [direct, shadow]` | 여러 개는 리스트로 (`[ ]`) |
 | `lighting_intent: ...` | `light_condition: [...]` | 옛 필드 이름. 지금은 쓰지 않음 |
 | `camera_settings: { gian: auto }` | `camera_settings: { gain: auto }` | 블록 안의 모르는 필드는 오류 |
 
