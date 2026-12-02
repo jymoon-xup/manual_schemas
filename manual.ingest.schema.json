@@ -1,0 +1,26 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "manual.yaml (ingest 용, 필수 입력 강제)",
+    "allOf": [
+        {
+            "$ref": "manual.schema.json"
+        }
+    ],
+    "required": [
+        "weather",
+        "light_condition",
+        "purpose"
+    ],
+    "properties": {
+        "weather": {
+            "type": "string"
+        },
+        "light_condition": {
+            "type": "array",
+            "minItems": 1
+        },
+        "purpose": {
+            "type": "string"
+        }
+    }
+}
